@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Duet: o que é e pra onde vai · Bônus · Agentes na Prática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0057B8;
+    --laranja:#FF6B2B;
+    --rosa:#FF3E8A;
+    --tinta:#1b2a3a;
+    --cinza:#F4F6F9;
+    --borda:#e2e7ee;
+    --suave:0 10px 30px rgba(20,38,60,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 400px at 100% -10%, rgba(255,62,138,.06), transparent 60%),
+      radial-gradient(1000px 420px at -10% 0%, rgba(0,87,184,.06), transparent 55%),
+      #fff;
+    color:var(--tinta);
+    font-family:'Inter',system-ui,Arial,sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  h1,h2,h3{font-family:'Chakra Petch',sans-serif;line-height:1.2;color:var(--tinta)}
+  a{color:var(--azul);text-decoration:none;font-weight:600}
+  a:hover{text-decoration:underline}
+
+  .card{background:#fff;border:1.5px solid var(--borda);border-radius:20px;box-shadow:var(--suave)}
+
+  .header{padding:24px 26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
+  .dots{display:flex;gap:7px;margin-bottom:18px}
+  .dots i{width:12px;height:12px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:var(--azul)}
+  .dots i:nth-child(2){background:var(--laranja)}
+  .dots i:nth-child(3){background:var(--rosa)}
+  .kicker{font-family:'Doto',monospace;font-weight:700;font-size:13px;letter-spacing:3px;
+          color:var(--azul);text-transform:uppercase;margin-bottom:8px}
+  .header h1{font-size:32px;margin:0 0 6px}
+  .bars{display:flex;gap:6px;margin:12px 0 14px}
+  .bars span{height:5px;width:34px;border-radius:3px}
+  .bars span:nth-child(1){background:var(--azul)}
+  .bars span:nth-child(2){background:var(--laranja)}
+  .bars span:nth-child(3){background:var(--rosa)}
+  .sub{font-size:16px;color:#46586b;margin:0}
+  .intro{font-size:15px;color:#3a4a5c;margin:16px 0 0}
+
+  .data{margin:18px 0;padding:18px 22px;border-radius:16px;border:1.5px solid var(--borda);
+        border-left:6px solid var(--azul);background:linear-gradient(180deg, #fff, var(--cinza));
+        display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .data .dinfo{flex:1;min-width:220px}
+  .data h3{margin:0 0 4px;font-size:17px}
+  .data p{margin:0;font-size:14px;color:#46586b}
+  .data .quando{font-family:'Doto',monospace;font-size:22px;font-weight:700;color:var(--laranja);letter-spacing:1px}
+
+  .step{margin:16px 0;padding:22px 24px}
+  .steptop{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .num{font-family:'Doto',monospace;font-weight:700;font-size:16px;color:#fff;
+       background:var(--azul);border-radius:11px;min-width:40px;height:40px;
+       display:inline-flex;align-items:center;justify-content:center}
+  .step h2{font-size:20px;margin:0}
+  p{margin:0 0 12px}
+  ol,ul{margin:0 0 12px;padding-left:22px}
+  li{margin:7px 0}
+
+  .grouptitle{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;
+              letter-spacing:1px;text-transform:uppercase;color:var(--azul);
+              margin:22px 0 2px;display:flex;align-items:center;gap:9px}
+  .grouptitle::after{content:"";flex:1;height:2px;border-radius:2px;
+              background:linear-gradient(90deg,var(--borda),transparent)}
+  .grouptitle:first-child{margin-top:4px}
+
+  .frase{font-family:'Chakra Petch',sans-serif;font-size:19px;font-weight:600;color:var(--tinta);
+         background:var(--cinza);border-left:6px solid var(--rosa);border-radius:12px;
+         padding:16px 20px;margin:16px 0}
+
+  .check{border:1.5px solid var(--borda);border-radius:14px;padding:6px 18px;margin:8px 0}
+  .check div{padding:12px 0;border-bottom:1px solid var(--borda)}
+  .check div:last-child{border-bottom:none}
+  .check b{color:var(--azul)}
+
+  .nota{background:var(--cinza);border:1.5px solid var(--borda);border-left:5px solid var(--rosa);
+        border-radius:12px;padding:12px 16px;font-size:14px;color:#3a4a5c;margin:12px 0}
+
+  .dica{background:#fff8e6;border:1.5px solid #ffe3a3;border-left:5px solid var(--laranja);
+        border-radius:12px;padding:12px 16px;font-size:14px;color:#5a4420;margin:12px 0}
+
+  .foot{margin-top:28px;padding:24px 26px}
+  .footbars{display:flex;gap:6px;margin-bottom:12px}
+  .footbars span{height:5px;width:40px;border-radius:3px}
+  .footbars span:nth-child(1){background:var(--azul)}
+  .footbars span:nth-child(2){background:var(--laranja)}
+  .footbars span:nth-child(3){background:var(--rosa)}
+  .assinatura{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:16px;color:var(--tinta)}
+  .assinatura .reti{color:var(--rosa);letter-spacing:2px}
+  .slogan{font-size:13px;color:#5a6b7c;margin-top:4px}
+
+  @media(max-width:560px){
+    .header h1{font-size:26px}
+    .wrap{padding:20px 15px 56px}
+    .step,.header,.foot,.data{padding-left:18px;padding-right:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card header">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="kicker">Bônus · Agentes na Prática</div>
+    <h1>Claude Duet: o que é e pra onde vai</h1>
+    <div class="bars"><span></span><span></span><span></span></div>
+    <p class="sub">Um guia curto pra você chegar na aula 1 sabendo o essencial do Duet.</p>
+    <p class="intro">O Duet é o agente proativo da Anthropic. A gente vai usar ele ao longo das 6 semanas e, pra aproveitar bem, vale conhecer o que ele é, o que ele faz, o que ele não faz, e como entrar no Brasil agora que a lista de espera acabou.</p>
+  </div>
+
+  <div class="data">
+    <div class="dinfo">
+      <h3>Primeira aula ao vivo</h3>
+      <p>Terça-feira, 19h de Brasília, no Zoom. O link entra no grupo de WhatsApp da turma.</p>
+    </div>
+    <div class="quando">12/01/2027</div>
+  </div>
+
+  <div class="grouptitle">O essencial</div>
+
+  <section class="card step">
+    <div class="steptop"><span class="num">01</span><h2>O que é o Claude Duet</h2></div>
+    <p class="frase">O Duet age antes de você chamar.</p>
+    <p>O Claude normal responde quando você pergunta. O Duet trabalha num ritmo próprio: olha seus apps conectados de tempos em tempos, monta o resumo da manhã, adianta o que dá pra adiantar sozinho, e para pra pedir sua aprovação quando a tarefa envolve enviar, pagar, assinar ou apagar.</p>
+    <p>Ele não aparece dentro do chat. Tem app próprio pra iPhone, Android, Mac, e também roda pela web. A conta é a mesma do seu Claude: memória, Skills e conectores já entram prontos.</p>
+    <p>Por dentro, o Duet trabalha num computador próprio na nuvem, com navegador próprio. Isso significa que ele segue trabalhando mesmo com o seu celular desligado.</p>
+  </section>
+
+  <section class="card step">
+    <div class="steptop"><span class="num">02</span><h2>Como entrar no Brasil</h2></div>
+    <p>Em 10 de dezembro de 2026, a Anthropic tirou o Duet da prévia de pesquisa e acabou com a lista de espera. Hoje ele está disponível em mais de 150 países, Brasil incluído, pra quem assina um plano pago.</p>
+    <p>Pra começar:</p>
+    <ol>
+      <li>Garanta que você está em um dos planos: <b>Pro</b>, <b>Max</b>, <b>Ultra</b> ou <b>Team</b>. O plano grátis segue fora.</li>
+      <li>Abra <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">claude.com/product/claude-duet</a> e entre com a mesma conta do seu Claude.</li>
+      <li>Instale o aplicativo do Duet pra iPhone, Android, ou Mac. Se preferir, dá pra usar pela web.</li>
+      <li>Conecte e-mail e agenda primeiro. Esses dois são o essencial. Os outros apps entram ao longo do tempo, conforme a tarefa pedir.</li>
+    </ol>
+    <div class="nota">Se você está em um plano <b>Team</b>, o Duet é ligado automaticamente pra toda a organização em <b>17 de dezembro de 2026</b>, se o dono da conta não tiver desligado antes nas configurações. União Europeia, Reino Unido e Suíça ainda não entraram. Enterprise só por beta privado via o time de vendas da Anthropic.</div>
+  </section>
+
+  <div class="grouptitle">O que esperar</div>
+
+  <section class="card step">
+    <div class="steptop"><span class="num">03</span><h2>O que ele faz</h2></div>
+    <ul>
+      <li><b>Resumo da manhã.</b> O que mais pede atenção no seu e-mail e na sua agenda, com rascunho do próximo passo já pronto. Você acorda, lê, aprova o que fizer sentido.</li>
+      <li><b>Checagens durante o dia.</b> Ele revisa os apps conectados a cada poucas horas. Se algo urgente aparece, destaca no próximo resumo.</li>
+      <li><b>Aba Tarefas.</b> O que está em andamento e o que espera por você. Quem marca como concluída é você.</li>
+      <li><b>Aba Make.</b> O que ele entrega pronto: um estudo, um modelo de planilha, slides, painel. Fica guardado ali.</li>
+      <li><b>Aprovação sempre que for sério.</b> Enviar, pagar, assinar, apagar: pede ok. Se você não responde na hora, ele termina o resto do trabalho e deixa a aprovação esperando.</li>
+      <li><b>Canais por assunto.</b> Dá pra ter um canal por cliente ou por área do negócio. Todos compartilham a mesma memória da sua conta, com conversas separadas.</li>
+    </ul>
+    <p>Depois que saiu da prévia, três coisas melhoraram: ele <b>completa mais passos sozinho</b> antes de pedir aprovação, <b>interrompe menos</b> (a Anthropic diz que ele pede cerca de um terço menos de aprovações antes de mexer em e-mail, agenda e documentos), e <b>mostra mais da própria atividade</b>, pra você acompanhar sem adivinhação.</p>
+  </section>
+
+  <section class="card step">
+    <div class="steptop"><span class="num">04</span><h2>O que ele não faz</h2></div>
+    <p>Pra começar com expectativa certa, os limites honestos:</p>
+    <ul>
+      <li>Não vê arquivos do seu computador. Trabalha na nuvem, com o que está nos seus apps conectados.</li>
+      <li>Não liga pra ninguém, não manda SMS.</li>
+      <li>Não opera ações, não mexe em cripto, não move dinheiro entre contas.</li>
+      <li>Não entra na conta de outra pessoa.</li>
+      <li>Pagamento é por cartão de uso único via Stripe Link e Shop Pay. Cartão brasileiro funcionando dentro do agente ainda não está confirmado.</li>
+      <li>Pode errar o que é urgente e perder algo entre uma checagem e outra. Ele mesmo avisa quando acontece.</li>
+      <li>Pode ser enganado por instrução escondida dentro de um e-mail ou página maliciosa. É por isso que a aprovação existe antes de qualquer ação séria.</li>
+    </ul>
+    <div class="nota">É um assistente poderoso, com riscos reais. Enquanto você está aprendendo, lê cada aprovação que ele pede antes de clicar em sim.</div>
+  </section>
+
+  <div class="grouptitle">Pra começar bem</div>
+
+  <section class="card step">
+    <div class="steptop"><span class="num">05</span><h2>Boas práticas que valem desde o primeiro dia</h2></div>
+    <ol>
+      <li>Conecte só e-mail e agenda primeiro. Os apps que a tarefa não precisa, deixa fora.</li>
+      <li>Pergunta pra ele: <em>"o que você sabe sobre mim e sobre o meu trabalho?"</em>. Lê a resposta e corrige o que estiver errado. Isso vira memória.</li>
+      <li>Começa com <b>uma</b> rotina. Deixa rodar duas ou três semanas antes de somar outra.</li>
+      <li>Diz o que é urgente: <em>"me interrompe só se X, Y ou Z"</em>. Limita o resumo da manhã a no máximo três decisões por dia.</li>
+      <li>Dá linha de chegada em toda tarefa. <em>"Resumo de uma página com cinco perguntas"</em> é tarefa. <em>"Pesquisa essa pessoa"</em> é vago demais.</li>
+      <li>Pergunta uma vez por semana: <em>"o que você pode assumir por mim nesta semana?"</em>. Deixa ele propor.</li>
+      <li>Lê cada aprovação. Se ele cita um número ou um fato, confere na fonte antes de aprovar.</li>
+    </ol>
+  </section>
+
+  <section class="card step">
+    <div class="steptop"><span class="num">06</span><h2>O que esperar nos primeiros dias</h2></div>
+    <p>Quando você entrar pela primeira vez, provavelmente vai acontecer isso:</p>
+    <ol>
+      <li>Ele pede pra conectar e-mail e agenda. Faça esse pedido primeiro.</li>
+      <li>Pergunta sobre o seu trabalho, pra começar a ter contexto. Responda curto, sem inventar.</li>
+      <li>Oferece uma primeira tarefa fácil (triagem de inbox, preparo da próxima reunião). Aceite, pra ver como funciona.</li>
+      <li>No dia seguinte, você recebe o primeiro resumo da manhã. É aí que o Duet começa a entregar.</li>
+    </ol>
+    <div class="dica">Nos primeiros dias, deixa ele pegar contexto do seu trabalho antes de pedir rotinas maiores. Na aula 1, a gente volta nele junto, em cima do que você já viveu.</div>
+  </section>
+
+  <div class="grouptitle">Pra ler da fonte</div>
+
+  <section class="card step">
+    <div class="steptop"><h2>Links oficiais</h2></div>
+    <ul>
+      <li><a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">claude.com/product/claude-duet</a>, a página do produto, em inglês.</li>
+      <li><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">Começar com o Claude Duet</a>, o guia oficial de primeiros passos.</li>
+      <li><a href="https://academy.claude.com/tutorials/use-claude-duet" target="_blank" rel="noopener">Academia Claude: usar o Duet</a>, o tutorial curto.</li>
+    </ul>
+    <div class="nota">O Duet é novíssimo. Alguma coisa aqui pode estar diferente daqui a um mês. Este guia foi escrito em 14 de dezembro de 2026 e vai sendo atualizado por aqui.</div>
+  </section>
+
+  <div class="card foot">
+    <div class="footbars"><span></span><span></span><span></span></div>
+    <div class="assinatura">@moniquetecnologia <span class="reti">•••</span></div>
+    <div class="slogan">tecnologia na prática. resultados na vida.</div>
+  </div>
+
+</div>
+</body>
+</html>
