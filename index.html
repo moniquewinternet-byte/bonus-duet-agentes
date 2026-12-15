@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Duet: o que é e pra onde vai · Bônus · Agentes na Prática</title>
+<title>Pré-voo do Duet · Bônus · Agentes na Prática</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,8 +12,10 @@
     --azul:#0057B8;
     --laranja:#FF6B2B;
     --rosa:#FF3E8A;
+    --verde:#1e9e5a;
     --tinta:#1b2a3a;
     --cinza:#F4F6F9;
+    --cinza2:#eaeef4;
     --borda:#e2e7ee;
     --suave:0 10px 30px rgba(20,38,60,.08);
   }
@@ -30,14 +32,18 @@
     font-size:16px;line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .wrap{max-width:780px;margin:0 auto;padding:28px 20px 72px}
   h1,h2,h3{font-family:'Chakra Petch',sans-serif;line-height:1.2;color:var(--tinta)}
   a{color:var(--azul);text-decoration:none;font-weight:600}
   a:hover{text-decoration:underline}
+  p{margin:0 0 12px}
+  ol,ul{margin:0 0 12px;padding-left:22px}
+  li{margin:7px 0}
 
   .card{background:#fff;border:1.5px solid var(--borda);border-radius:20px;box-shadow:var(--suave)}
 
-  .header{padding:24px 26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
+  /* HERO */
+  .header{padding:24px 26px 28px;margin-bottom:14px}
   .dots{display:flex;gap:7px;margin-bottom:18px}
   .dots i{width:12px;height:12px;border-radius:50%;display:block}
   .dots i:nth-child(1){background:var(--azul)}
@@ -45,7 +51,7 @@
   .dots i:nth-child(3){background:var(--rosa)}
   .kicker{font-family:'Doto',monospace;font-weight:700;font-size:13px;letter-spacing:3px;
           color:var(--azul);text-transform:uppercase;margin-bottom:8px}
-  .header h1{font-size:32px;margin:0 0 6px}
+  .header h1{font-size:34px;margin:0 0 6px}
   .bars{display:flex;gap:6px;margin:12px 0 14px}
   .bars span{height:5px;width:34px;border-radius:3px}
   .bars span:nth-child(1){background:var(--azul)}
@@ -54,47 +60,148 @@
   .sub{font-size:16px;color:#46586b;margin:0}
   .intro{font-size:15px;color:#3a4a5c;margin:16px 0 0}
 
-  .data{margin:18px 0;padding:18px 22px;border-radius:16px;border:1.5px solid var(--borda);
-        border-left:6px solid var(--azul);background:linear-gradient(180deg, #fff, var(--cinza));
-        display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-  .data .dinfo{flex:1;min-width:220px}
-  .data h3{margin:0 0 4px;font-size:17px}
-  .data p{margin:0;font-size:14px;color:#46586b}
-  .data .quando{font-family:'Doto',monospace;font-size:22px;font-weight:700;color:var(--laranja);letter-spacing:1px}
+  /* PROGRESSO */
+  .prog{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:14px 18px;
+        border-radius:14px;border:1.5px solid var(--borda);background:#fff}
+  .proginfo{flex:1;min-width:140px}
+  .progtxt{font-family:'Doto',monospace;font-weight:700;letter-spacing:2px;font-size:14px;color:var(--azul)}
+  .progsub{font-size:13px;color:#5a6b7c;margin-top:2px}
+  .lights{display:flex;gap:7px;flex-wrap:wrap}
+  .lights i{width:14px;height:14px;border-radius:50%;background:var(--cinza2);
+            border:1.5px solid var(--borda);display:block;transition:.25s}
+  .lights i.on{background:var(--verde);border-color:var(--verde);box-shadow:0 0 0 3px rgba(30,158,90,.15)}
 
-  .step{margin:16px 0;padding:22px 24px}
-  .steptop{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-  .num{font-family:'Doto',monospace;font-weight:700;font-size:16px;color:#fff;
-       background:var(--azul);border-radius:11px;min-width:40px;height:40px;
+  /* TIMELINE DO DUET */
+  .tline{padding:18px 22px;margin:14px 0}
+  .tline h3{font-size:14px;letter-spacing:1px;text-transform:uppercase;font-family:'Chakra Petch',sans-serif;
+            color:var(--azul);margin:0 0 14px;font-weight:700}
+  .ttrack{display:flex;gap:4px;align-items:flex-start;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .tev{flex:1;min-width:110px;display:flex;flex-direction:column;gap:6px;position:relative}
+  .tev .dot{width:14px;height:14px;border-radius:50%;background:var(--borda);margin:4px 0 2px}
+  .tev.past .dot{background:var(--azul)}
+  .tev.now .dot{background:var(--laranja);box-shadow:0 0 0 4px rgba(255,107,43,.18)}
+  .tev.future .dot{background:#fff;border:2px solid var(--rosa);width:12px;height:12px}
+  .tev .date{font-family:'Doto',monospace;font-weight:700;font-size:13px;color:var(--tinta);letter-spacing:1px}
+  .tev .what{font-size:12.5px;color:#46586b;line-height:1.35}
+  .tev:not(:last-child)::after{content:"";position:absolute;top:10px;left:16px;right:-2px;height:2px;
+            background:linear-gradient(90deg, var(--borda), var(--borda))}
+  .tev.past:not(:last-child)::after{background:linear-gradient(90deg, var(--azul), var(--azul))}
+  .tev.now:not(:last-child)::after{background:linear-gradient(90deg, var(--laranja), var(--borda))}
+
+  /* SISTEMA (bloco) */
+  .sys{margin:14px 0;position:relative;transition:.3s}
+  .sys .head{display:flex;align-items:center;gap:14px;padding:18px 22px;flex-wrap:wrap}
+  .sys .num{font-family:'Doto',monospace;font-weight:700;font-size:16px;color:#fff;
+       background:var(--azul);border-radius:11px;min-width:44px;height:44px;
        display:inline-flex;align-items:center;justify-content:center}
-  .step h2{font-size:20px;margin:0}
-  p{margin:0 0 12px}
-  ol,ul{margin:0 0 12px;padding-left:22px}
-  li{margin:7px 0}
+  .sys .title{flex:1;min-width:0}
+  .sys .title h2{font-size:19px;margin:0}
+  .sys .title .tag{font-family:'Doto',monospace;font-size:12px;letter-spacing:2px;color:#5a6b7c}
+  .sys .badge{font-family:'Doto',monospace;font-size:12px;letter-spacing:2px;
+              padding:5px 10px;border-radius:999px;background:var(--cinza2);color:#5a6b7c;border:1.5px solid var(--borda)}
+  .sys.online .badge{background:#e6f5ec;color:var(--verde);border-color:#bde3cc}
+  .sys.online{border-color:#bde3cc}
+  .sys.online .num{background:var(--verde)}
 
-  .grouptitle{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;
-              letter-spacing:1px;text-transform:uppercase;color:var(--azul);
-              margin:22px 0 2px;display:flex;align-items:center;gap:9px}
-  .grouptitle::after{content:"";flex:1;height:2px;border-radius:2px;
-              background:linear-gradient(90deg,var(--borda),transparent)}
-  .grouptitle:first-child{margin-top:4px}
+  .sys .body{padding:4px 22px 20px;display:none}
+  .sys.open .body{display:block;animation:slideIn .3s ease}
+  .sys.online .body{display:block}
+  @keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
+  .sys.locked{opacity:.55}
+  .sys.locked .head{cursor:not-allowed}
+  .sys.locked .body{display:none}
+  .sys.locked .num{background:#9aa6b5}
+  .sys.locked .lock{display:inline-flex}
+  .lock{display:none;align-items:center;gap:6px;font-size:13px;color:#5a6b7c;
+        padding:5px 10px;border-radius:999px;background:var(--cinza2);
+        border:1.5px solid var(--borda);font-family:'Doto',monospace;letter-spacing:2px}
+  .lock::before{content:"⟡";font-size:12px;color:#5a6b7c}
+
+  .mark{display:inline-flex;align-items:center;gap:9px;background:var(--azul);color:#fff;
+        font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14.5px;
+        padding:11px 18px;border-radius:12px;border:none;cursor:pointer;margin-top:12px;transition:.15s}
+  .mark:hover{filter:brightness(.95)}
+  .mark .ck{width:16px;height:16px;border:2px solid rgba(255,255,255,.7);border-radius:4px;display:inline-block}
+  .sys.online .mark{background:var(--verde)}
+  .sys.online .mark .ck{background:#fff;border-color:#fff;position:relative}
+  .sys.online .mark .ck::after{content:"";position:absolute;top:1px;left:4px;width:4px;height:9px;
+            border:solid var(--verde);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+  /* TESE */
   .frase{font-family:'Chakra Petch',sans-serif;font-size:19px;font-weight:600;color:var(--tinta);
          background:var(--cinza);border-left:6px solid var(--rosa);border-radius:12px;
-         padding:16px 20px;margin:16px 0}
+         padding:16px 20px;margin:4px 0 14px}
 
-  .check{border:1.5px solid var(--borda);border-radius:14px;padding:6px 18px;margin:8px 0}
-  .check div{padding:12px 0;border-bottom:1px solid var(--borda)}
-  .check div:last-child{border-bottom:none}
-  .check b{color:var(--azul)}
+  /* DUAS COLUNAS */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+  .duas .box{border:1.5px solid var(--borda);border-radius:14px;padding:14px 16px;background:#fff}
+  .duas .box h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .duas .box h4 i{font-family:'Doto',monospace;font-style:normal;font-size:12px;letter-spacing:2px;
+            padding:3px 8px;border-radius:999px;background:var(--cinza)}
+  .duas .box.faz h4 i{color:var(--verde);background:#e6f5ec}
+  .duas .box.ndz h4 i{color:#c33;background:#fdeaea}
+  .duas .box ul{margin:0;padding-left:18px;font-size:14px;color:#3a4a5c}
+  .duas .box li{margin:5px 0}
+  @media(max-width:560px){.duas{grid-template-columns:1fr}}
 
+  /* PROMPT COPIAVEL */
+  .promptcard{border:1.5px solid var(--borda);border-radius:14px;overflow:hidden;margin:12px 0;background:#fff}
+  .promptbar{display:flex;justify-content:space-between;align-items:center;gap:10px;
+             background:var(--cinza);padding:9px 14px;border-bottom:1.5px solid var(--borda)}
+  .plabel{font-family:'Doto',monospace;font-size:12.5px;font-weight:700;letter-spacing:1.5px;color:#46586b}
+  .copybtn{background:var(--azul);color:#fff;border:none;border-radius:9px;cursor:pointer;
+           font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:7px 14px;white-space:nowrap}
+  .copybtn:hover{filter:brightness(.95)}
+  .copybtn.ok{background:var(--verde)}
+  pre.prompt{margin:0;padding:14px 16px;white-space:pre-wrap;word-wrap:break-word;
+             font-family:'Inter',sans-serif;font-size:14px;line-height:1.55;color:var(--tinta)}
+
+  /* FOLHA DE REGRAS (template) */
+  .regras{border:2px dashed #ffd9c4;border-radius:14px;padding:14px 16px;background:#fff8f4;margin:10px 0}
+  .regras h4{margin:0 0 6px;font-size:14px;color:var(--laranja);letter-spacing:1px;text-transform:uppercase;font-family:'Chakra Petch',sans-serif}
+  .regras .fill{color:var(--rosa);font-weight:600}
+
+  /* USOS (cards) */
+  .usos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+  .usos .uso{border:1.5px solid var(--borda);border-radius:12px;padding:12px 14px;background:#fff}
+  .usos .uso .tit{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14.5px;margin:0 0 4px}
+  .usos .uso .src{font-family:'Doto',monospace;font-size:11px;color:#8092a4;letter-spacing:1.5px}
+  .usos .uso p{font-size:13.5px;color:#3a4a5c;margin:6px 0 0}
+  @media(max-width:560px){.usos{grid-template-columns:1fr}}
+
+  /* CASOS */
+  .casos{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+  .caso{display:flex;gap:12px;padding:12px 14px;border:1.5px solid var(--borda);border-radius:12px;background:#fff}
+  .caso .q{font-family:'Doto',monospace;font-size:20px;color:var(--rosa);line-height:1;padding-top:2px}
+  .caso p{margin:0;font-size:14px;color:#3a4a5c}
+  .caso b{color:var(--tinta)}
+
+  /* AVISO */
   .nota{background:var(--cinza);border:1.5px solid var(--borda);border-left:5px solid var(--rosa);
-        border-radius:12px;padding:12px 16px;font-size:14px;color:#3a4a5c;margin:12px 0}
-
+        border-radius:12px;padding:12px 16px;font-size:14px;color:#3a4a5c;margin:10px 0}
   .dica{background:#fff8e6;border:1.5px solid #ffe3a3;border-left:5px solid var(--laranja);
-        border-radius:12px;padding:12px 16px;font-size:14px;color:#5a4420;margin:12px 0}
+        border-radius:12px;padding:12px 16px;font-size:14px;color:#5a4420;margin:10px 0}
 
-  .foot{margin-top:28px;padding:24px 26px}
+  /* TELA FINAL */
+  .final{margin-top:18px;padding:28px 26px;border:2px solid var(--verde);border-radius:20px;
+         background:linear-gradient(180deg,#f0fbf4,#fff);text-align:center;display:none}
+  .final.on{display:block;animation:pop .4s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+  .final .flag{font-family:'Doto',monospace;color:var(--verde);font-size:14px;letter-spacing:3px;margin-bottom:6px}
+  .final h2{font-size:26px;margin:0 0 8px;color:var(--tinta)}
+  .final p{font-size:15px;color:#3a4a5c;margin:0 auto;max-width:460px}
+  .final .next{margin-top:14px;display:inline-block;padding:10px 20px;border-radius:999px;
+            background:#fff;border:1.5px solid var(--verde);font-family:'Doto',monospace;
+            font-weight:700;letter-spacing:2px;color:var(--verde)}
+
+  /* RESET */
+  .reset{margin-top:22px;text-align:center}
+  .reset button{background:transparent;border:none;color:#9aa6b5;cursor:pointer;
+            font-family:'Inter',sans-serif;font-size:12.5px;text-decoration:underline}
+
+  /* FOOT */
+  .foot{margin-top:24px;padding:22px 26px}
   .footbars{display:flex;gap:6px;margin-bottom:12px}
   .footbars span{height:5px;width:40px;border-radius:3px}
   .footbars span:nth-child(1){background:var(--azul)}
@@ -107,122 +214,331 @@
   @media(max-width:560px){
     .header h1{font-size:26px}
     .wrap{padding:20px 15px 56px}
-    .step,.header,.foot,.data{padding-left:18px;padding-right:18px}
+    .sys .head,.sys .body,.header,.tline,.foot,.prog,.final{padding-left:18px;padding-right:18px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <!-- HERO -->
   <div class="card header">
     <div class="dots"><i></i><i></i><i></i></div>
-    <div class="kicker">Bônus · Agentes na Prática</div>
-    <h1>Claude Duet: o que é e pra onde vai</h1>
+    <div class="kicker">Pré-voo · Agentes na Prática T4</div>
+    <h1>Pré-voo do Duet</h1>
     <div class="bars"><span></span><span></span><span></span></div>
-    <p class="sub">Um guia curto pra você chegar na aula 1 sabendo o essencial do Duet.</p>
-    <p class="intro">O Duet é o agente proativo da Anthropic. A gente vai usar ele ao longo das 6 semanas e, pra aproveitar bem, vale conhecer o que ele é, o que ele faz, o que ele não faz, e como entrar no Brasil agora que a lista de espera acabou.</p>
+    <p class="sub">7 sistemas pra deixar online antes da aula 1, dia 12/01.</p>
+    <p class="intro">O Claude Duet é o agente proativo da Anthropic. Saiu da prévia de pesquisa em 10 de dezembro e agora está liberado no Brasil. Esse bônus é pra você ligar um sistema por vez, no seu próprio ritmo. Cada bloco pede uma pequena coisa (ler, fazer, copiar, testar). Marcou, abre o próximo. O que você já concluiu fica salvo neste navegador.</p>
   </div>
 
-  <div class="data">
-    <div class="dinfo">
-      <h3>Primeira aula ao vivo</h3>
-      <p>Terça-feira, 19h de Brasília, no Zoom. O link entra no grupo de WhatsApp da turma.</p>
+  <!-- PROGRESSO -->
+  <div class="prog">
+    <div class="proginfo">
+      <div class="progtxt" id="progtxt">SISTEMAS ONLINE: 00/07</div>
+      <div class="progsub">próxima parada: aula 1, 12/01/2027</div>
     </div>
-    <div class="quando">12/01/2027</div>
+    <div class="lights" id="lights"></div>
   </div>
 
-  <div class="grouptitle">O essencial</div>
+  <!-- TIMELINE DO DUET -->
+  <div class="card tline">
+    <h3>Linha do tempo do Duet</h3>
+    <div class="ttrack">
+      <div class="tev past">
+        <div class="dot"></div>
+        <div class="date">21/10/26</div>
+        <div class="what">lançado como prévia de pesquisa, só nos EUA</div>
+      </div>
+      <div class="tev past">
+        <div class="dot"></div>
+        <div class="date">25/11/26</div>
+        <div class="what">chegou no Brasil, ainda por lista de espera</div>
+      </div>
+      <div class="tev past">
+        <div class="dot"></div>
+        <div class="date">10/12/26</div>
+        <div class="what">saiu da prévia e acabou com a lista de espera</div>
+      </div>
+      <div class="tev now">
+        <div class="dot"></div>
+        <div class="date">17/12/26</div>
+        <div class="what">plano Team entra automático na organização</div>
+      </div>
+      <div class="tev future">
+        <div class="dot"></div>
+        <div class="date">12/01/27</div>
+        <div class="what">sua aula 1 do Agentes na Prática</div>
+      </div>
+    </div>
+  </div>
 
-  <section class="card step">
-    <div class="steptop"><span class="num">01</span><h2>O que é o Claude Duet</h2></div>
-    <p class="frase">O Duet age antes de você chamar.</p>
-    <p>O Claude normal responde quando você pergunta. O Duet trabalha num ritmo próprio: olha seus apps conectados de tempos em tempos, monta o resumo da manhã, adianta o que dá pra adiantar sozinho, e para pra pedir sua aprovação quando a tarefa envolve enviar, pagar, assinar ou apagar.</p>
-    <p>Ele não aparece dentro do chat. Tem app próprio pra iPhone, Android, Mac, e também roda pela web. A conta é a mesma do seu Claude: memória, Skills e conectores já entram prontos.</p>
-    <p>Por dentro, o Duet trabalha num computador próprio na nuvem, com navegador próprio. Isso significa que ele segue trabalhando mesmo com o seu celular desligado.</p>
+  <!-- ============= SISTEMA 01 ============= -->
+  <section class="card sys open" data-sys="1">
+    <div class="head">
+      <span class="num">01</span>
+      <div class="title">
+        <div class="tag">SISTEMA 01</div>
+        <h2>O que é o Claude Duet</h2>
+      </div>
+      <span class="badge">OFFLINE</span>
+      <span class="lock">BLOQUEADO</span>
+    </div>
+    <div class="body">
+      <p class="frase">O Duet age antes de você chamar.</p>
+      <p>O Claude normal responde quando você pergunta. O Duet trabalha num ritmo próprio: olha seus apps conectados a cada poucas horas, monta o resumo da manhã com rascunho do próximo passo, adianta o que dá pra adiantar sozinho, e para pra pedir sua aprovação quando a tarefa envolve enviar, pagar, assinar ou apagar.</p>
+      <p>Ele não aparece dentro do chat. Tem app próprio pra iPhone, Android, Mac, e também roda pela web. A conta é a mesma do seu Claude: memória, Skills e conectores já entram prontos. Por dentro, o Duet trabalha num computador próprio na nuvem, com navegador próprio, então segue trabalhando com o seu celular desligado.</p>
+      <button class="mark" onclick="ligar(1)"><span class="ck"></span> Entendi, sistema online</button>
+    </div>
   </section>
 
-  <section class="card step">
-    <div class="steptop"><span class="num">02</span><h2>Como entrar no Brasil</h2></div>
-    <p>Em 10 de dezembro de 2026, a Anthropic tirou o Duet da prévia de pesquisa e acabou com a lista de espera. Hoje ele está disponível em mais de 150 países, Brasil incluído, pra quem assina um plano pago.</p>
-    <p>Pra começar:</p>
-    <ol>
-      <li>Garanta que você está em um dos planos: <b>Pro</b>, <b>Max</b>, <b>Ultra</b> ou <b>Team</b>. O plano grátis segue fora.</li>
-      <li>Abra <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">claude.com/product/claude-duet</a> e entre com a mesma conta do seu Claude.</li>
-      <li>Instale o aplicativo do Duet pra iPhone, Android, ou Mac. Se preferir, dá pra usar pela web.</li>
-      <li>Conecte e-mail e agenda primeiro. Esses dois são o essencial. Os outros apps entram ao longo do tempo, conforme a tarefa pedir.</li>
-    </ol>
-    <div class="nota">Se você está em um plano <b>Team</b>, o Duet é ligado automaticamente pra toda a organização em <b>17 de dezembro de 2026</b>, se o dono da conta não tiver desligado antes nas configurações. União Europeia, Reino Unido e Suíça ainda não entraram. Enterprise só por beta privado via o time de vendas da Anthropic.</div>
+  <!-- ============= SISTEMA 02 ============= -->
+  <section class="card sys locked" data-sys="2">
+    <div class="head">
+      <span class="num">02</span>
+      <div class="title">
+        <div class="tag">SISTEMA 02</div>
+        <h2>Como entrar no Brasil</h2>
+      </div>
+      <span class="badge">OFFLINE</span>
+      <span class="lock">BLOQUEADO</span>
+    </div>
+    <div class="body">
+      <p>Em 10/12/2026 a Anthropic tirou o Duet da prévia e acabou com a lista de espera. Hoje ele está disponível em mais de 150 países, Brasil incluído, pra quem assina um plano pago.</p>
+      <ol>
+        <li>Garanta que você está num dos planos: <b>Pro</b>, <b>Max</b>, <b>Ultra</b> ou <b>Team</b>. O plano grátis segue fora.</li>
+        <li>Abra <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">claude.com/product/claude-duet</a> e entre com a mesma conta do seu Claude.</li>
+        <li>Instale o app do Duet no iPhone, Android ou Mac. Dá pra usar pela web também.</li>
+      </ol>
+      <div class="nota">Plano <b>Team</b>: o Duet é ligado automaticamente pra toda a organização em 17/12/2026, a menos que o dono da conta tenha desligado antes. União Europeia, Reino Unido e Suíça ainda não entraram. Enterprise só por beta privado via o time de vendas da Anthropic.</div>
+      <button class="mark" onclick="ligar(2)"><span class="ck"></span> Pronto, estou dentro</button>
+    </div>
   </section>
 
-  <div class="grouptitle">O que esperar</div>
+  <!-- ============= SISTEMA 03 ============= -->
+  <section class="card sys locked" data-sys="3">
+    <div class="head">
+      <span class="num">03</span>
+      <div class="title">
+        <div class="tag">SISTEMA 03</div>
+        <h2>Primeira conexão</h2>
+      </div>
+      <span class="badge">OFFLINE</span>
+      <span class="lock">BLOQUEADO</span>
+    </div>
+    <div class="body">
+      <p>Duas coisas, nessa ordem, pra ele começar com contexto certo:</p>
+      <ol>
+        <li><b>Ligue e-mail e agenda primeiro.</b> Esses dois são o essencial. Qualquer outro conector pode esperar. Gmail ou Outlook. Google Calendar ou Outlook Calendar.</li>
+        <li><b>Pergunte o que ele sabe sobre você.</b> Abra o Duet, mande a pergunta do card abaixo, leia o que ele responde e corrija o que estiver errado. Isso vira memória dele.</li>
+      </ol>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">01 · REVISÃO DE CONTEXTO</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">O que você sabe sobre mim e sobre o meu trabalho?
 
-  <section class="card step">
-    <div class="steptop"><span class="num">03</span><h2>O que ele faz</h2></div>
-    <ul>
-      <li><b>Resumo da manhã.</b> O que mais pede atenção no seu e-mail e na sua agenda, com rascunho do próximo passo já pronto. Você acorda, lê, aprova o que fizer sentido.</li>
-      <li><b>Checagens durante o dia.</b> Ele revisa os apps conectados a cada poucas horas. Se algo urgente aparece, destaca no próximo resumo.</li>
-      <li><b>Aba Tarefas.</b> O que está em andamento e o que espera por você. Quem marca como concluída é você.</li>
-      <li><b>Aba Make.</b> O que ele entrega pronto: um estudo, um modelo de planilha, slides, painel. Fica guardado ali.</li>
-      <li><b>Aprovação sempre que for sério.</b> Enviar, pagar, assinar, apagar: pede ok. Se você não responde na hora, ele termina o resto do trabalho e deixa a aprovação esperando.</li>
-      <li><b>Canais por assunto.</b> Dá pra ter um canal por cliente ou por área do negócio. Todos compartilham a mesma memória da sua conta, com conversas separadas.</li>
-    </ul>
-    <p>Depois que saiu da prévia, três coisas melhoraram: ele <b>completa mais passos sozinho</b> antes de pedir aprovação, <b>interrompe menos</b> (a Anthropic diz que ele pede cerca de um terço menos de aprovações antes de mexer em e-mail, agenda e documentos), e <b>mostra mais da própria atividade</b>, pra você acompanhar sem adivinhação.</p>
+Me devolve isso numa lista curta, por tópico, sem tentar impressionar. Se tiver algo que não está certo, deixa uma marca ao lado pra eu corrigir aqui mesmo.</pre>
+      </div>
+      <div class="dica">Quando ele te responder e você ajustar, ele guarda. Esse ritual de abertura muda a qualidade de tudo que vem depois.</div>
+      <button class="mark" onclick="ligar(3)"><span class="ck"></span> Feito, conectei</button>
+    </div>
   </section>
 
-  <section class="card step">
-    <div class="steptop"><span class="num">04</span><h2>O que ele não faz</h2></div>
-    <p>Pra começar com expectativa certa, os limites honestos:</p>
-    <ul>
-      <li>Não vê arquivos do seu computador. Trabalha na nuvem, com o que está nos seus apps conectados.</li>
-      <li>Não liga pra ninguém, não manda SMS.</li>
-      <li>Não opera ações, não mexe em cripto, não move dinheiro entre contas.</li>
-      <li>Não entra na conta de outra pessoa.</li>
-      <li>Pagamento é por cartão de uso único via Stripe Link e Shop Pay. Cartão brasileiro funcionando dentro do agente ainda não está confirmado.</li>
-      <li>Pode errar o que é urgente e perder algo entre uma checagem e outra. Ele mesmo avisa quando acontece.</li>
-      <li>Pode ser enganado por instrução escondida dentro de um e-mail ou página maliciosa. É por isso que a aprovação existe antes de qualquer ação séria.</li>
-    </ul>
-    <div class="nota">É um assistente poderoso, com riscos reais. Enquanto você está aprendendo, lê cada aprovação que ele pede antes de clicar em sim.</div>
+  <!-- ============= SISTEMA 04 ============= -->
+  <section class="card sys locked" data-sys="4">
+    <div class="head">
+      <span class="num">04</span>
+      <div class="title">
+        <div class="tag">SISTEMA 04</div>
+        <h2>O que ele faz e o que não faz</h2>
+      </div>
+      <span class="badge">OFFLINE</span>
+      <span class="lock">BLOQUEADO</span>
+    </div>
+    <div class="body">
+      <p>Pra começar com expectativa certa, os dois lados, lado a lado:</p>
+      <div class="duas">
+        <div class="box faz">
+          <h4><i>FAZ</i></h4>
+          <ul>
+            <li>Resumo da manhã com rascunho do próximo passo</li>
+            <li>Checagem dos apps conectados a cada poucas horas</li>
+            <li>Aba Tarefas (em andamento e aguardando você)</li>
+            <li>Aba Make (entregas prontas: estudo, planilha, slides, painel)</li>
+            <li>Canais por cliente ou por área, com memória compartilhada</li>
+            <li>Pede ok antes de enviar, pagar, assinar, apagar</li>
+          </ul>
+        </div>
+        <div class="box ndz">
+          <h4><i>NÃO FAZ</i></h4>
+          <ul>
+            <li>Não vê arquivos do seu computador (só o que está nos apps)</li>
+            <li>Não liga pra ninguém, não manda SMS</li>
+            <li>Não opera ações, não mexe em cripto, não transfere dinheiro</li>
+            <li>Não entra na conta de outra pessoa</li>
+            <li>Cartão brasileiro no agente ainda não está confirmado</li>
+            <li>Pode cair em instrução escondida em e-mail malicioso</li>
+          </ul>
+        </div>
+      </div>
+      <div class="nota"><b>Depois que saiu da prévia:</b> ele completa mais passos sozinho antes de pedir aprovação, interrompe menos (cerca de um terço menos de aprovações antes de mexer em e-mail, agenda e documentos) e mostra mais da própria atividade, pra você acompanhar sem adivinhação.</div>
+      <button class="mark" onclick="ligar(4)"><span class="ck"></span> Entendi os limites</button>
+    </div>
   </section>
 
-  <div class="grouptitle">Pra começar bem</div>
+  <!-- ============= SISTEMA 05 ============= -->
+  <section class="card sys locked" data-sys="5">
+    <div class="head">
+      <span class="num">05</span>
+      <div class="title">
+        <div class="tag">SISTEMA 05</div>
+        <h2>A folha de regras do seu Duet</h2>
+      </div>
+      <span class="badge">OFFLINE</span>
+      <span class="lock">BLOQUEADO</span>
+    </div>
+    <div class="body">
+      <p>Essa é a dica que mais aparece entre quem testou o Duet pesado: uma folha de regras curta, colada logo no começo, que define o jogo. Preencha onde está em <span class="regras" style="all:unset;color:var(--rosa);font-weight:600">[rosa]</span> e cole no seu Duet.</p>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">02 · FOLHA DE REGRAS DO MEU DUET</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Essas são as regras que valem pra tudo que você fizer por mim. Use como referência antes de agir.
 
-  <section class="card step">
-    <div class="steptop"><span class="num">05</span><h2>Boas práticas que valem desde o primeiro dia</h2></div>
-    <ol>
-      <li>Conecte só e-mail e agenda primeiro. Os apps que a tarefa não precisa, deixa fora.</li>
-      <li>Pergunta pra ele: <em>"o que você sabe sobre mim e sobre o meu trabalho?"</em>. Lê a resposta e corrige o que estiver errado. Isso vira memória.</li>
-      <li>Começa com <b>uma</b> rotina. Deixa rodar duas ou três semanas antes de somar outra.</li>
-      <li>Diz o que é urgente: <em>"me interrompe só se X, Y ou Z"</em>. Limita o resumo da manhã a no máximo três decisões por dia.</li>
-      <li>Dá linha de chegada em toda tarefa. <em>"Resumo de uma página com cinco perguntas"</em> é tarefa. <em>"Pesquisa essa pessoa"</em> é vago demais.</li>
-      <li>Pergunta uma vez por semana: <em>"o que você pode assumir por mim nesta semana?"</em>. Deixa ele propor.</li>
-      <li>Lê cada aprovação. Se ele cita um número ou um fato, confere na fonte antes de aprovar.</li>
-    </ol>
+QUEM EU SOU
+Eu trabalho com [O QUE VOCÊ FAZ]. Meus clientes são [QUEM SÃO]. O que eu mais preciso do meu dia é [UMA COISA].
+
+ME INTERROMPE SÓ SE
+- [SITUAÇÃO 1, por exemplo: um cliente responder com nova data]
+- [SITUAÇÃO 2, por exemplo: pagamento em atraso há mais de 7 dias]
+- [SITUAÇÃO 3, por exemplo: reunião nova que entra com menos de 24h]
+
+NUNCA SAI DO NEGÓCIO
+- [DADO 1, por exemplo: contatos da minha lista pessoal]
+- [DADO 2, por exemplo: valores de propostas em negociação]
+- [DADO 3]
+
+APROVAÇÃO
+- Até R$ [VALOR] eu aprovo pra você seguir.
+- Acima de R$ [VALOR] você sempre me pergunta.
+- Qualquer envio pra cliente passa por mim antes.
+
+RESUMO DA MANHÃ
+No máximo 3 decisões por dia. Se tiver mais, você lista no fim como "outras coisas pra eu ver quando sobrar tempo".</pre>
+      </div>
+      <div class="dica">Essa folha não é uma lei. Daqui a duas semanas você vai mexer de novo, agora sabendo o que ele acerta e o que ele erra. O primeiro rascunho só precisa estar no ar.</div>
+      <button class="mark" onclick="ligar(5)"><span class="ck"></span> Colei no meu Duet</button>
+    </div>
   </section>
 
-  <section class="card step">
-    <div class="steptop"><span class="num">06</span><h2>O que esperar nos primeiros dias</h2></div>
-    <p>Quando você entrar pela primeira vez, provavelmente vai acontecer isso:</p>
-    <ol>
-      <li>Ele pede pra conectar e-mail e agenda. Faça esse pedido primeiro.</li>
-      <li>Pergunta sobre o seu trabalho, pra começar a ter contexto. Responda curto, sem inventar.</li>
-      <li>Oferece uma primeira tarefa fácil (triagem de inbox, preparo da próxima reunião). Aceite, pra ver como funciona.</li>
-      <li>No dia seguinte, você recebe o primeiro resumo da manhã. É aí que o Duet começa a entregar.</li>
-    </ol>
-    <div class="dica">Nos primeiros dias, deixa ele pegar contexto do seu trabalho antes de pedir rotinas maiores. Na aula 1, a gente volta nele junto, em cima do que você já viveu.</div>
+  <!-- ============= SISTEMA 06 ============= -->
+  <section class="card sys locked" data-sys="6">
+    <div class="head">
+      <span class="num">06</span>
+      <div class="title">
+        <div class="tag">SISTEMA 06</div>
+        <h2>Prompts que viram ritual</h2>
+      </div>
+      <span class="badge">OFFLINE</span>
+      <span class="lock">BLOQUEADO</span>
+    </div>
+    <div class="body">
+      <p>Três prompts que já viraram padrão entre quem está usando o Duet pesado. Escolha um pra testar agora, os outros ficam pra depois.</p>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">03 · PÁGINA DE MANHÃ</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Monta pra mim uma página que eu olho toda manhã, e me diz: o meu negócio está saudável, e onde eu devo olhar hoje?
+
+Puxa dos apps que você já tem acesso. Divide em três blocos: 1. O que precisa de decisão minha. 2. O que está indo bem (pra eu não mexer). 3. O que está piorando sem urgência (pra eu olhar depois).
+
+Atualiza essa página todo dia às 7h.</pre>
+      </div>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">04 · O QUE VOCÊ PODE ASSUMIR POR MIM</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Olha minha semana pela frente nos apps que você já tem acesso.
+
+Me devolve uma lista do que você pode assumir por mim nessa semana, separado em três grupos:
+
+1. Tarefas que você pode começar agora sozinho (e o que vai fazer).
+2. Tarefas que você precisa que eu decida uma coisa pra depois seguir (e qual é a decisão).
+3. Coisas que você ainda não sabe fazer bem e prefere me passar.
+
+Não começa nenhuma sem meu ok.</pre>
+      </div>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">05 · AUDITORIA SEM MEXER</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Modo auditoria: não muda nada, só me diz o que está quebrado.
+
+Passa pelas seguintes coisas e me devolve uma lista: 1. Meus últimos 20 e-mails enviados, pra ver se algum ficou sem resposta do outro lado. 2. Minha agenda da semana que vem, pra ver se tem conflito ou reunião sem preparação. 3. Páginas ou formulários meus que você consiga abrir, pra ver se tem link quebrado ou texto errado.
+
+Sinaliza o nível de urgência de cada achado.</pre>
+      </div>
+
+      <button class="mark" onclick="ligar(6)"><span class="ck"></span> Testei pelo menos um</button>
+    </div>
   </section>
 
-  <div class="grouptitle">Pra ler da fonte</div>
-
-  <section class="card step">
-    <div class="steptop"><h2>Links oficiais</h2></div>
-    <ul>
-      <li><a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">claude.com/product/claude-duet</a>, a página do produto, em inglês.</li>
-      <li><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">Começar com o Claude Duet</a>, o guia oficial de primeiros passos.</li>
-      <li><a href="https://academy.claude.com/tutorials/use-claude-duet" target="_blank" rel="noopener">Academia Claude: usar o Duet</a>, o tutorial curto.</li>
-    </ul>
-    <div class="nota">O Duet é novíssimo. Alguma coisa aqui pode estar diferente daqui a um mês. Este guia foi escrito em 14 de dezembro de 2026 e vai sendo atualizado por aqui.</div>
+  <!-- ============= SISTEMA 07 ============= -->
+  <section class="card sys locked" data-sys="7">
+    <div class="head">
+      <span class="num">07</span>
+      <div class="title">
+        <div class="tag">SISTEMA 07</div>
+        <h2>Usos que quase ninguém está contando</h2>
+      </div>
+      <span class="badge">OFFLINE</span>
+      <span class="lock">BLOQUEADO</span>
+    </div>
+    <div class="body">
+      <p>Esses são usos que apareceram nas primeiras semanas de quem testou o Duet pesado. Não precisa aplicar agora, só saber que existe (a gente volta neles na aula).</p>
+      <div class="usos">
+        <div class="uso">
+          <div class="src">AAKASH GUPTA</div>
+          <div class="tit">Canal chefe de gabinete</div>
+          <p>Um canal que lê todos os outros canais e reescreve as próprias instruções com o que aprende. Os canais compartilham memória, mas as conversas ficam separadas.</p>
+        </div>
+        <div class="uso">
+          <div class="src">JOHN MA</div>
+          <div class="tit">Instrução fixa por canal</div>
+          <p>Um canal chamado "Precisa de mim", com uma regra única: só avisa quando ficar 24h sem resposta, reunião em 48h sem preparo, ou prazo em 7 dias. Só rascunha, não envia.</p>
+        </div>
+        <div class="uso">
+          <div class="src">ULYSSE RAJIM</div>
+          <div class="tit">Ponte Cowork pro Duet</div>
+          <p>O Cowork grava notas numa pasta do Drive todo dia. O Duet lê de manhã. Leva o que está no seu computador pro Duet, que não enxerga o seu disco direto.</p>
+        </div>
+        <div class="uso">
+          <div class="src">JOHN MA</div>
+          <div class="tit">Skill colada no canal</div>
+          <p>Slash command não aparece no Duet. Mas colar a skill inteira dentro de um canal funciona, e o Duet oferece gravar como instrução fixa.</p>
+        </div>
+      </div>
+      <div class="nota"><b>O limite de uso que ninguém avisa:</b> o Duet gasta o mesmo limite do seu plano (as 5h e o semanal), incluindo o trabalho que ele faz em segundo plano enquanto você nem está olhando. Fica de olho nas primeiras semanas pra ver o quanto está sobrando.</div>
+      <button class="mark" onclick="ligar(7)"><span class="ck"></span> Li, sistema online</button>
+    </div>
   </section>
 
+  <!-- CASOS REAIS (sempre visível) -->
+  <div class="card tline" style="margin-top:22px">
+    <h3>Casos reais, pra ver o que já aconteceu</h3>
+    <div class="casos">
+      <div class="caso"><div class="q">“</div><p><b>Corretora de imóveis.</b> O Duet avisou que a visita estava marcada no dia errado da semana, cruzando o e-mail do cliente com a agenda dela.</p></div>
+      <div class="caso"><div class="q">“</div><p><b>Estrategista de marca.</b> Ganhou aviso de uma call colada ao horário do voo dela, antes de confirmar a reunião.</p></div>
+      <div class="caso"><div class="q">“</div><p><b>Ulysse Rajim.</b> Na primeira revisão semanal dele com o Duet, 17 tarefas foram fechadas ou arquivadas de uma vez.</p></div>
+      <div class="caso"><div class="q">“</div><p><b>The Verge.</b> Chamou o Duet de "assistente neurótico que fica cobrando". Honestidade da redação dá uma medida: ele é atencioso ao ponto de parecer insistente nas primeiras semanas.</p></div>
+    </div>
+  </div>
+
+  <!-- TELA FINAL -->
+  <div class="final" id="final">
+    <div class="flag">TODOS OS SISTEMAS ONLINE</div>
+    <h2>Você está no ponto pra aula 1</h2>
+    <p>Duet configurado, folha de regras no ar, primeiros prompts testados. A gente se encontra dia 12/01, terça, 19h de Brasília.</p>
+    <div class="next">PRÓXIMA PARADA · 12/01/27</div>
+  </div>
+
+  <!-- RESET -->
+  <div class="reset"><button onclick="resetar()">zerar progresso neste navegador</button></div>
+
+  <!-- RODAPÉ -->
   <div class="card foot">
     <div class="footbars"><span></span><span></span><span></span></div>
     <div class="assinatura">@moniquetecnologia <span class="reti">•••</span></div>
@@ -230,5 +546,85 @@
   </div>
 
 </div>
+
+<script>
+  const CHAVE = 'bonus-duet-agentes-v2';
+  const TOTAL = 7;
+
+  function estado(){
+    try{ return JSON.parse(localStorage.getItem(CHAVE)) || {}; }catch(e){ return {}; }
+  }
+  function salvar(e){ localStorage.setItem(CHAVE, JSON.stringify(e)); }
+
+  function pintarLuzes(e){
+    const box = document.getElementById('lights');
+    box.innerHTML = '';
+    let ligados = 0;
+    for(let i=1;i<=TOTAL;i++){
+      const dot = document.createElement('i');
+      if(e['s'+i]){ dot.classList.add('on'); ligados++; }
+      box.appendChild(dot);
+    }
+    const txt = String(ligados).padStart(2,'0') + '/' + String(TOTAL).padStart(2,'0');
+    document.getElementById('progtxt').textContent = 'SISTEMAS ONLINE: ' + txt;
+    if(ligados === TOTAL){ document.getElementById('final').classList.add('on'); }
+    else{ document.getElementById('final').classList.remove('on'); }
+  }
+
+  function renderizar(){
+    const e = estado();
+    const sys = document.querySelectorAll('.sys');
+    let proxFechado = null;
+    sys.forEach((el, idx)=>{
+      const n = idx+1;
+      const online = !!e['s'+n];
+      el.classList.remove('online','locked','open');
+      el.querySelector('.badge').textContent = online ? 'ONLINE' : 'OFFLINE';
+      if(online){
+        el.classList.add('online');
+      }else if(proxFechado === null){
+        el.classList.add('open');
+        proxFechado = n;
+      }else{
+        el.classList.add('locked');
+      }
+    });
+    pintarLuzes(e);
+  }
+
+  function ligar(n){
+    const e = estado();
+    e['s'+n] = true;
+    salvar(e);
+    renderizar();
+    const proxEl = document.querySelector('.sys.open');
+    if(proxEl){
+      setTimeout(()=>proxEl.scrollIntoView({behavior:'smooth', block:'start'}), 180);
+    }else{
+      setTimeout(()=>document.getElementById('final').scrollIntoView({behavior:'smooth', block:'center'}), 180);
+    }
+  }
+
+  function resetar(){
+    if(!confirm('Zerar o seu progresso neste navegador?')) return;
+    localStorage.removeItem(CHAVE);
+    renderizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function flash(btn, txt){
+    const old = btn.textContent;
+    btn.textContent = txt;
+    btn.classList.add('ok');
+    setTimeout(()=>{ btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+  }
+  function copyPrompt(btn){
+    const t = btn.closest('.promptcard').querySelector('.prompt').innerText;
+    navigator.clipboard.writeText(t).then(()=>flash(btn,'Copiado ✓'))
+      .catch(()=>{window.getSelection().selectAllChildren(btn.closest('.promptcard').querySelector('.prompt'));});
+  }
+
+  renderizar();
+</script>
 </body>
 </html>
