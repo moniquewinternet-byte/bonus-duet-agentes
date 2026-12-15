@@ -42,7 +42,6 @@
 
   .card{background:#fff;border:1.5px solid var(--borda);border-radius:20px;box-shadow:var(--suave)}
 
-  /* HERO */
   .header{padding:24px 26px 28px;margin-bottom:14px}
   .dots{display:flex;gap:7px;margin-bottom:18px}
   .dots i{width:12px;height:12px;border-radius:50%;display:block}
@@ -60,7 +59,6 @@
   .sub{font-size:16px;color:#46586b;margin:0}
   .intro{font-size:15px;color:#3a4a5c;margin:14px 0 0}
 
-  /* PROGRESSO */
   .prog{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:14px 18px;
         border-radius:14px;border:1.5px solid var(--borda);background:#fff}
   .proginfo{flex:1;min-width:140px}
@@ -71,7 +69,6 @@
             border:1.5px solid var(--borda);display:block;transition:.25s}
   .lights i.on{background:var(--verde);border-color:var(--verde);box-shadow:0 0 0 3px rgba(30,158,90,.15)}
 
-  /* TIMELINE */
   .tline{padding:18px 22px;margin:14px 0}
   .tline h3{font-size:14px;letter-spacing:1px;text-transform:uppercase;font-family:'Chakra Petch',sans-serif;
             color:var(--azul);margin:0 0 14px;font-weight:700}
@@ -88,7 +85,6 @@
   .tev.past:not(:last-child)::after{background:var(--azul)}
   .tev.now:not(:last-child)::after{background:linear-gradient(90deg, var(--laranja), var(--borda))}
 
-  /* PASSO */
   .step{margin:14px 0;position:relative;transition:.3s}
   .step .head{display:flex;align-items:center;gap:14px;padding:18px 22px;flex-wrap:wrap}
   .step .num{font-family:'Doto',monospace;font-weight:700;font-size:16px;color:#fff;
@@ -158,30 +154,42 @@
   .dica{background:#fff8e6;border:1.5px solid #ffe3a3;border-left:5px solid var(--laranja);
         border-radius:12px;padding:12px 16px;font-size:14px;color:#5a4420;margin:10px 0}
 
-  /* USOS CARDS */
-  .usos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
-  .usos .uso{border:1.5px solid var(--borda);border-radius:12px;padding:12px 14px;background:#fff}
-  .usos .uso .src{font-family:'Doto',monospace;font-size:11px;color:#8092a4;letter-spacing:1.5px;margin-bottom:4px}
-  .usos .uso .tit{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;margin:0 0 4px;color:var(--tinta)}
-  .usos .uso p{font-size:13.5px;color:#3a4a5c;margin:4px 0 0}
-  @media(max-width:560px){.usos{grid-template-columns:1fr}}
+  .usos{display:flex;flex-direction:column;gap:12px;margin:8px 0 14px}
+  .uso{border:1.5px solid var(--borda);border-radius:12px;padding:14px 16px;background:#fff}
+  .uso .src{font-family:'Doto',monospace;font-size:11px;color:#8092a4;letter-spacing:1.5px;margin-bottom:4px}
+  .uso .tit{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:16px;margin:0 0 6px;color:var(--tinta)}
+  .uso p{font-size:14px;color:#3a4a5c;margin:4px 0 0}
+  .uso p:first-of-type{margin-top:0}
 
-  /* DICAS LISTA */
   .lista{display:flex;flex-direction:column;gap:8px;margin:8px 0}
   .item{display:flex;gap:12px;padding:12px 14px;border:1.5px solid var(--borda);border-radius:12px;background:#fff}
   .item .n{font-family:'Doto',monospace;font-weight:700;color:var(--laranja);font-size:16px;min-width:22px}
   .item p{margin:0;font-size:14.5px;color:#3a4a5c}
   .item b{color:var(--tinta)}
 
-  /* CASOS */
   .casos{padding:22px 24px;margin-top:18px}
   .casos h3{font-size:18px;margin:0 0 10px}
+  .casos .sub{font-size:14px;color:#5a6b7c;margin:0 0 10px}
   .casos .caso{display:flex;gap:12px;padding:12px 14px;border:1.5px solid var(--borda);border-radius:12px;background:#fff;margin:8px 0}
   .casos .caso .q{font-family:'Doto',monospace;font-size:22px;color:var(--rosa);line-height:1;padding-top:2px}
   .casos .caso p{margin:0;font-size:14px;color:#3a4a5c}
   .casos .caso b{color:var(--tinta)}
 
-  /* TELA FINAL */
+  .cta{padding:28px 26px;margin-top:18px;background:linear-gradient(180deg,#fff,var(--cinza));
+       border:1.5px solid var(--borda);border-left:6px solid var(--laranja);border-radius:20px}
+  .cta h2{font-size:22px;margin:0 0 8px}
+  .cta p{font-size:15px;color:#3a4a5c;margin:0 0 14px}
+  .cta .btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;
+            font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:16px;
+            padding:13px 22px;border-radius:12px;text-decoration:none;transition:.15s}
+  .cta .btn:hover{filter:brightness(.95);text-decoration:none}
+  .cta .btn svg{width:20px;height:20px;fill:#fff}
+
+  .links{padding:22px 24px;margin-top:14px}
+  .links h3{font-size:16px;margin:0 0 10px;color:var(--azul);letter-spacing:1px;text-transform:uppercase;font-family:'Chakra Petch',sans-serif}
+  .links ul{margin:0;padding-left:22px;font-size:14px}
+  .links li{margin:5px 0;color:#3a4a5c}
+
   .final{margin-top:18px;padding:30px 26px;border:2px solid var(--verde);border-radius:20px;
          background:linear-gradient(180deg,#f0fbf4,#fff);text-align:center;display:none}
   .final.on{display:block;animation:pop .4s ease}
@@ -209,7 +217,7 @@
   @media(max-width:560px){
     .header h1{font-size:26px}
     .wrap{padding:20px 15px 56px}
-    .step .head,.step .body,.header,.tline,.foot,.prog,.final,.casos{padding-left:18px;padding-right:18px}
+    .step .head,.step .body,.header,.tline,.foot,.prog,.final,.casos,.cta,.links{padding-left:18px;padding-right:18px}
   }
 </style>
 </head>
@@ -222,14 +230,14 @@
     <div class="kicker">Bônus · Agentes na Prática</div>
     <h1>O Claude Duet, em passos</h1>
     <div class="bars"><span></span><span></span><span></span></div>
-    <p class="sub">Um guia pra você chegar na aula 1 sabendo o essencial e já com o Duet rodando.</p>
-    <p class="intro">O Duet é o agente proativo da Anthropic. Esse guia é dividido em 8 passos curtos: você lê um, marca como feito, e o próximo abre. O que você já cumpriu fica salvo neste navegador, então dá pra fechar e voltar depois. Tem prompt pra copiar, exemplos de quem já está usando e dicas que raramente aparecem em outros materiais.</p>
+    <p class="sub">Um guia pra você conhecer o Duet e começar a usar com segurança.</p>
+    <p class="intro">O Duet é o agente proativo da Anthropic. Esse guia é dividido em 7 passos curtos: você lê um, marca como feito, e o próximo abre. O que você já cumpriu fica salvo neste navegador, então dá pra fechar e voltar depois. Tem prompt pronto pra copiar, exemplos de quem já está usando e os cuidados que raramente aparecem em outros materiais.</p>
   </div>
 
   <!-- PROGRESSO -->
   <div class="prog">
     <div class="proginfo">
-      <div class="progtxt" id="progtxt">0 de 8 concluídos</div>
+      <div class="progtxt" id="progtxt">0 de 7 concluídos</div>
       <div class="progsub">a gente se vê dia 12/01/2027, aula 1</div>
     </div>
     <div class="lights" id="lights"></div>
@@ -278,8 +286,8 @@
     <div class="body">
       <p class="frase">O Duet age antes de você chamar.</p>
       <p>O Claude normal responde quando você pergunta. O Duet trabalha num ritmo próprio: olha seus apps conectados a cada poucas horas, monta o resumo da sua manhã, adianta o que dá pra adiantar sozinho e para pra pedir sua aprovação quando a tarefa envolve enviar, pagar, assinar ou apagar.</p>
-      <p>Ele não aparece dentro do chat. Tem app próprio pra iPhone, Android, Mac, e também roda pela web. A conta é a mesma do seu Claude: a memória, as Skills e os conectores que você já tem entram prontos.</p>
-      <p>Por baixo, ele trabalha num computador próprio na nuvem, com navegador próprio. Isso significa que ele continua trabalhando com o seu celular desligado.</p>
+      <p>Ele não aparece dentro do chat. Tem app próprio pra iPhone, Android, Mac, e também roda pela web. A conta é a mesma do seu Claude: a memória, as suas Skills (as instruções que você salvou pra ele agir de um jeito específico, como o seu tom de voz) e os conectores (os acessos que ele já tem aos seus apps) entram prontos.</p>
+      <p>Por baixo, ele trabalha num computador próprio na nuvem, com navegador próprio. Isso significa que ele continua trabalhando mesmo com o seu celular desligado.</p>
       <button class="mark" onclick="feito(1)"><span class="ck"></span> Entendi, pode ir</button>
     </div>
   </section>
@@ -288,6 +296,28 @@
   <section class="card step locked" data-step="2">
     <div class="head">
       <span class="num">02</span>
+      <div class="title"><h2>Cuidados antes de começar</h2></div>
+      <span class="doneflag">✓ feito</span>
+      <span class="lockchip">próximo passo</span>
+    </div>
+    <div class="body">
+      <p>Seis coisas pra você já saber de antemão. Elas evitam a maioria das surpresas que aparecem nos primeiros dias.</p>
+      <div class="lista">
+        <div class="item"><span class="n">1.</span><p><b>Ele gasta do mesmo limite do seu plano Claude.</b> As 5 horas por sessão e o limite semanal valem pra ele também, inclusive quando ele está trabalhando sozinho em segundo plano, sem você estar olhando. Vale acompanhar quanto está sobrando nas primeiras semanas.</p></div>
+        <div class="item"><span class="n">2.</span><p><b>Comece com uma rotina só.</b> Deixa ela rodar duas ou três semanas antes de somar outra. É assim que você vai entendendo o que ele acerta e o que ele erra com o seu trabalho.</p></div>
+        <div class="item"><span class="n">3.</span><p><b>Diga o que é urgente pra você.</b> Pede pra ele te interromper só se for X, Y ou Z. Sem isso, ele vai falar demais nos primeiros dias.</p></div>
+        <div class="item"><span class="n">4.</span><p><b>Dá linha de chegada pra cada tarefa.</b> Um pedido como "resumo de uma página com cinco perguntas" é uma tarefa concreta. Já "pesquisa essa pessoa" é vago demais, e ele começa a inventar.</p></div>
+        <div class="item"><span class="n">5.</span><p><b>Pedir pela Skill pelo nome muda o resultado.</b> Num teste público, a mesma tarefa saiu com nota 8,9 sem pedir a Skill e nota 10 pedindo. Vale sempre nomear a Skill que serve.</p></div>
+        <div class="item"><span class="n">6.</span><p><b>Leia cada aprovação antes de dizer sim.</b> Ele pede ok antes de enviar, pagar, assinar ou apagar, justamente pra você revisar. Se ele cita um número ou um fato, confere na fonte antes de aprovar. Essa é a camada de defesa caso um e-mail mal intencionado tente dar uma instrução escondida pro Duet.</p></div>
+      </div>
+      <button class="mark" onclick="feito(2)"><span class="ck"></span> Guardei na cabeça</button>
+    </div>
+  </section>
+
+  <!-- ============= PASSO 03 ============= -->
+  <section class="card step locked" data-step="3">
+    <div class="head">
+      <span class="num">03</span>
       <div class="title"><h2>Como entrar no Brasil</h2></div>
       <span class="doneflag">✓ feito</span>
       <span class="lockchip">próximo passo</span>
@@ -300,14 +330,14 @@
         <li>Instalar o app do Duet (iPhone, Android ou Mac). Dá pra usar pela web também.</li>
       </ol>
       <div class="nota">Plano <b>Team</b>: o Duet é ligado automaticamente pra toda a organização em 17/12/2026, a menos que o dono da conta tenha desligado antes. União Europeia, Reino Unido e Suíça ainda não entraram. Enterprise está em beta privado, via o time de vendas da Anthropic.</div>
-      <button class="mark" onclick="feito(2)"><span class="ck"></span> Pronto, estou dentro</button>
+      <button class="mark" onclick="feito(3)"><span class="ck"></span> Pronto, estou dentro</button>
     </div>
   </section>
 
-  <!-- ============= PASSO 03 ============= -->
-  <section class="card step locked" data-step="3">
+  <!-- ============= PASSO 04 ============= -->
+  <section class="card step locked" data-step="4">
     <div class="head">
-      <span class="num">03</span>
+      <span class="num">04</span>
       <div class="title"><h2>Seus primeiros minutos com ele</h2></div>
       <span class="doneflag">✓ feito</span>
       <span class="lockchip">próximo passo</span>
@@ -316,7 +346,7 @@
       <p>Duas coisinhas, na ordem, pra ele começar bem:</p>
       <ol>
         <li><b>Ligue e-mail e agenda primeiro.</b> Esses dois são o essencial. Gmail ou Outlook. Google Calendar ou Outlook Calendar. Os outros conectores entram depois, conforme a tarefa pedir.</li>
-        <li><b>Pergunte o que ele já sabe sobre você.</b> Copie o prompt do card e cole na primeira conversa. Lê a resposta, corrige o que estiver errado, e isso vira memória dele.</li>
+        <li><b>Pergunte o que ele já sabe sobre você.</b> Copie o prompt do card e cole na primeira conversa. Leia a resposta, corrige o que estiver errado, e isso vira memória dele.</li>
       </ol>
       <div class="promptcard">
         <div class="promptbar"><span class="plabel">PROMPT · PRIMEIRA CONVERSA</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
@@ -324,15 +354,15 @@
 
 Me devolve isso numa lista curta, por tópico. Se tiver algo que não está certo, deixa uma marca ao lado pra eu corrigir aqui mesmo.</pre>
       </div>
-      <div class="dica">Esse ritual de abertura muda a qualidade de tudo que vem depois. Vale sempre que você perceber que ele está respondendo com cara de genérico.</div>
-      <button class="mark" onclick="feito(3)"><span class="ck"></span> Feito, conectei</button>
+      <div class="dica">Esse ritual de abertura muda a qualidade de tudo que vem depois. Vale sempre que você perceber que ele está respondendo de um jeito genérico.</div>
+      <button class="mark" onclick="feito(4)"><span class="ck"></span> Feito, conectei</button>
     </div>
   </section>
 
-  <!-- ============= PASSO 04 ============= -->
-  <section class="card step locked" data-step="4">
+  <!-- ============= PASSO 05 ============= -->
+  <section class="card step locked" data-step="5">
     <div class="head">
-      <span class="num">04</span>
+      <span class="num">05</span>
       <div class="title"><h2>O que ele faz e o que não faz</h2></div>
       <span class="doneflag">✓ feito</span>
       <span class="lockchip">próximo passo</span>
@@ -346,37 +376,37 @@ Me devolve isso numa lista curta, por tópico. Se tiver algo que não está cert
             <li>Checagem dos apps conectados a cada poucas horas</li>
             <li>Lista de tarefas, com o que está em andamento e o que espera por você</li>
             <li>Entrega de material pronto: estudo, planilha, slides, painel</li>
-            <li>Canais por cliente ou por área, com memória compartilhada</li>
+            <li>Canais por cliente ou por área (conversas separadas, com memória compartilhada)</li>
             <li>Pede ok antes de enviar, pagar, assinar, apagar</li>
           </ul>
         </div>
         <div class="box ndz">
           <h4><i>NÃO FAZ</i></h4>
           <ul>
-            <li>Não vê arquivos do seu computador (só o que está nos apps)</li>
+            <li>Não vê arquivos do seu computador (só o que está nos apps conectados)</li>
             <li>Não liga pra ninguém e não manda SMS</li>
             <li>Não opera ações, não mexe em cripto, não transfere dinheiro</li>
             <li>Não entra na conta de outra pessoa</li>
-            <li>Cartão brasileiro no agente ainda não está confirmado</li>
-            <li>Pode cair em instrução escondida em e-mail malicioso</li>
+            <li>Cartão brasileiro dentro do agente ainda não está confirmado</li>
+            <li>Pode cair em instrução escondida dentro de um e-mail malicioso</li>
           </ul>
         </div>
       </div>
-      <div class="nota"><b>Depois que saiu da prévia:</b> ele completa mais passos sozinho antes de pedir aprovação, interrompe menos (a Anthropic diz que ele pede cerca de um terço menos de aprovações antes de mexer em e-mail, agenda e documentos) e mostra mais da própria atividade, pra você acompanhar sem adivinhação.</div>
-      <button class="mark" onclick="feito(4)"><span class="ck"></span> Entendi os limites</button>
+      <div class="nota"><b>O que melhorou depois que ele saiu da prévia:</b> ele completa mais passos sozinho antes de pedir aprovação, interrompe menos (a Anthropic diz que ele pede cerca de um terço menos de aprovações antes de mexer em e-mail, agenda e documentos) e mostra mais da própria atividade, pra você acompanhar sem adivinhar o que ele está fazendo.</div>
+      <button class="mark" onclick="feito(5)"><span class="ck"></span> Entendi os limites</button>
     </div>
   </section>
 
-  <!-- ============= PASSO 05 ============= -->
-  <section class="card step locked" data-step="5">
+  <!-- ============= PASSO 06 ============= -->
+  <section class="card step locked" data-step="6">
     <div class="head">
-      <span class="num">05</span>
-      <div class="title"><h2>Prompts pra brincar</h2></div>
+      <span class="num">06</span>
+      <div class="title"><h2>Prompts pra começar</h2></div>
       <span class="doneflag">✓ feito</span>
       <span class="lockchip">próximo passo</span>
     </div>
     <div class="body">
-      <p>Seis prompts prontos pra copiar. Escolhe um pra testar hoje, os outros ficam pra quando bater a vontade.</p>
+      <p>Seis prompts prontos pra copiar. Escolha um pra testar primeiro. Os outros ficam guardados pra quando bater a vontade.</p>
 
       <div class="promptcard">
         <div class="promptbar"><span class="plabel">01 · PÁGINA DE MANHÃ</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
@@ -446,43 +476,7 @@ Divide em três partes:
 3. Uma coisa que você reparou e acha que vale eu olhar.</pre>
       </div>
 
-      <button class="mark" onclick="feito(5)"><span class="ck"></span> Testei pelo menos um</button>
-    </div>
-  </section>
-
-  <!-- ============= PASSO 06 ============= -->
-  <section class="card step locked" data-step="6">
-    <div class="head">
-      <span class="num">06</span>
-      <div class="title"><h2>Jeitos que ainda são segredo</h2></div>
-      <span class="doneflag">✓ feito</span>
-      <span class="lockchip">próximo passo</span>
-    </div>
-    <div class="body">
-      <p>Esses são usos que apareceram nas primeiras semanas com pessoas que estão testando o Duet pesado. Não precisa aplicar agora, só saber que existe. A gente volta neles na aula.</p>
-      <div class="usos">
-        <div class="uso">
-          <div class="src">AAKASH GUPTA · PRODUTO</div>
-          <div class="tit">Canal que lê os outros canais</div>
-          <p>Um canal especial que lê os outros, aprende com o que viu e reescreve as próprias instruções. Os canais compartilham memória, mas as conversas ficam separadas.</p>
-        </div>
-        <div class="uso">
-          <div class="src">JOHN MA · PRODUTO</div>
-          <div class="tit">Canal com regra fixa</div>
-          <p>Um canal chamado "precisa de mim" com uma regra única: só avisa quando ficar 24h sem resposta, reunião em 48h sem preparo, ou prazo em 7 dias. Só rascunha, não envia.</p>
-        </div>
-        <div class="uso">
-          <div class="src">ULYSSE RAJIM · OPERAÇÕES</div>
-          <div class="tit">Ponte entre Claude e Duet via Drive</div>
-          <p>O Claude normal grava anotações numa pasta do Drive todo dia. O Duet lê de manhã. Serve pra levar pro Duet o que mora no seu computador.</p>
-        </div>
-        <div class="uso">
-          <div class="src">JOHN MA · PRODUTO</div>
-          <div class="tit">Skill colada no canal</div>
-          <p>Slash command da Skill não aparece no Duet ainda. Mas colar a Skill inteira dentro de um canal funciona, e o Duet oferece gravar como instrução fixa daquele canal.</p>
-        </div>
-      </div>
-      <button class="mark" onclick="feito(6)"><span class="ck"></span> Li, vale guardar</button>
+      <button class="mark" onclick="feito(6)"><span class="ck"></span> Testei pelo menos um</button>
     </div>
   </section>
 
@@ -490,65 +484,84 @@ Divide em três partes:
   <section class="card step locked" data-step="7">
     <div class="head">
       <span class="num">07</span>
-      <div class="title"><h2>Dicas pra não cair em pegadinha</h2></div>
+      <div class="title"><h2>Como tirar mais do seu Duet</h2></div>
       <span class="doneflag">✓ feito</span>
       <span class="lockchip">próximo passo</span>
     </div>
     <div class="body">
-      <p>Seis coisas que a maioria dos vídeos sobre o Duet não comenta, e que você já quer saber antes.</p>
-      <div class="lista">
-        <div class="item"><span class="n">1.</span><p><b>Ele gasta do mesmo pote do seu plano.</b> As 5h e o limite semanal valem pra ele também, inclusive o trabalho que ele faz em segundo plano enquanto você nem está olhando. Fica de olho nas primeiras semanas pra saber quanto está sobrando.</p></div>
-        <div class="item"><span class="n">2.</span><p><b>Comece com uma rotina só.</b> Deixa ela rodar duas ou três semanas antes de somar outra. É assim que você vai entendendo o que ele acerta e o que ele erra com o seu trabalho.</p></div>
-        <div class="item"><span class="n">3.</span><p><b>Diga o que é urgente pra você.</b> Pede pra ele te interromper só se for X, Y ou Z. Sem isso, ele vai falar demais nos primeiros dias (The Verge chamou de "neurótico que fica cobrando", honestidade útil).</p></div>
-        <div class="item"><span class="n">4.</span><p><b>Dá linha de chegada pra cada tarefa.</b> "Resumo de uma página com cinco perguntas" é tarefa. "Pesquisa essa pessoa" é vago demais, e ele começa a inventar.</p></div>
-        <div class="item"><span class="n">5.</span><p><b>Pedir Skill pelo nome muda o resultado.</b> Num teste público, a mesma tarefa saiu 8,9 sem pedir a Skill e 10 pedindo. Vale sempre nomear a Skill que serve.</p></div>
-        <div class="item"><span class="n">6.</span><p><b>Lê cada aprovação antes de dizer sim.</b> Ele pede ok antes de enviar ou pagar justamente pra você revisar. Se ele cita um número ou um fato, confere na fonte antes de aprovar (ele pode cair em instrução escondida em e-mail malicioso, e a aprovação é a camada de defesa).</p></div>
+      <p>Quatro jeitos que estão aparecendo entre quem está testando o Duet pesado. Estão escritos num nível simples, pra você entender a ideia. Depois, se quiser montar algum deles pro seu caso, me chama no WhatsApp que a gente combina.</p>
+
+      <div class="usos">
+        <div class="uso">
+          <div class="src">RELATO · AAKASH GUPTA</div>
+          <div class="tit">Um canal que aprende com os outros canais</div>
+          <p>No Duet, canal é uma conversa separada pra cada assunto. Você pode ter um pro cliente X, outro pra sua agenda, outro pras finanças.</p>
+          <p>O Aakash criou um canal especial, acima dos outros. A função dele é ler o que acontece nos canais e, aos poucos, refinar as próprias instruções, puxando os padrões que aparecem. Fica mais afinado com o jeito dele trabalhar a cada semana que passa.</p>
+        </div>
+        <div class="uso">
+          <div class="src">RELATO · JOHN MA</div>
+          <div class="tit">Um canal só pra te alertar nas situações certas</div>
+          <p>O John criou um canal chamado "precisa de mim" com uma regra única: ele só avisa em três situações, cliente sem resposta há 24 horas, reunião em 48 horas sem preparo, ou prazo em 7 dias.</p>
+          <p>Quando uma delas aparece, o Duet rascunha a resposta pra ele aprovar. Nunca envia sozinho. Resultado: muito menos interrupção no dia a dia.</p>
+        </div>
+        <div class="uso">
+          <div class="src">RELATO · ULYSSE RAJIM</div>
+          <div class="tit">Trazer o que mora no seu computador pro Duet</div>
+          <p>Como o Duet trabalha na nuvem, ele não enxerga arquivos do seu computador. O Ulysse resolveu assim: todo dia, o Claude normal (que lê o computador) copia um resumo pra uma pasta no Google Drive, e o Duet lê essa pasta de manhã.</p>
+          <p>É o seu Claude passando contexto pro Duet via Drive, sem você precisar copiar nada à mão.</p>
+        </div>
+        <div class="uso">
+          <div class="src">RELATO · JOHN MA</div>
+          <div class="tit">Reaproveitar uma Skill dentro de um canal</div>
+          <p>Lembra da Skill (o conjunto de instruções que você salvou no seu Claude, como o seu tom de voz)? No Duet, o atalho que você usa no chat normal ainda não existe.</p>
+          <p>O jeito que o John achou: copiar o texto da Skill e colar dentro de um canal do Duet. O próprio Duet pergunta se quer gravar aquilo como instrução fixa daquele canal. Você reaproveita um trabalho que já estava feito.</p>
+        </div>
       </div>
-      <button class="mark" onclick="feito(7)"><span class="ck"></span> Guardei na cabeça</button>
+
+      <button class="mark" onclick="feito(7)"><span class="ck"></span> Li, vale guardar</button>
     </div>
   </section>
 
-  <!-- ============= PASSO 08 ============= -->
-  <section class="card step locked" data-step="8">
-    <div class="head">
-      <span class="num">08</span>
-      <div class="title"><h2>Pra ler da fonte oficial</h2></div>
-      <span class="doneflag">✓ feito</span>
-      <span class="lockchip">próximo passo</span>
-    </div>
-    <div class="body">
-      <p>Quando quiser ir mais fundo, esses três links são os melhores pontos de partida. São em inglês, mas o navegador traduz bem.</p>
-      <ul>
-        <li><a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">claude.com/product/claude-duet</a>, a página oficial do produto.</li>
-        <li><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">Começar com o Claude Duet</a>, o guia oficial de primeiros passos.</li>
-        <li><a href="https://academy.claude.com/tutorials/use-claude-duet" target="_blank" rel="noopener">Academia Claude: usar o Duet</a>, o tutorial curto da própria Anthropic.</li>
-      </ul>
-      <div class="nota">O Duet é novíssimo. Alguma coisa aqui pode estar diferente daqui a um mês. Este guia foi escrito em 14 de dezembro de 2026 e vai sendo atualizado por aqui.</div>
-      <button class="mark" onclick="feito(8)"><span class="ck"></span> Marcado, missão cumprida</button>
-    </div>
-  </section>
+  <!-- CTA WHATSAPP (aparece sempre) -->
+  <div class="card cta">
+    <h2>Pra ir além</h2>
+    <p>Me chama no WhatsApp e a gente vê juntos o que faz sentido pro seu caso: adaptar um dos jeitos acima, construir uma rotina do zero, destravar uma situação específica.</p>
+    <a class="btn" id="btn-wa" href="https://wa.me/5511955062979?text=finalizei%20o%20claude%20duet%2C%20quero%20evoluir" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M20.5 3.5A10 10 0 0 0 3.6 17.3L2 22l4.8-1.6a10 10 0 0 0 13.7-16.9ZM12 20.3a8.3 8.3 0 0 1-4.2-1.1l-.3-.2-2.9 1 1-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3Zm4.6-6.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.9 6.9 0 0 1-3.4-3 .4.4 0 0 1 .1-.5l.6-.8c.1-.2.1-.4 0-.6l-.8-1.8c-.2-.4-.5-.4-.8-.4h-.5c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9 0 1.7 1.2 3.4 1.4 3.6.2.2 2.4 3.6 5.8 5 3.4 1.4 3.4.9 4 .9.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.5-.3Z"/></svg>
+      Me chama no WhatsApp
+    </a>
+  </div>
 
-  <!-- CASOS REAIS (aparece depois que terminar) -->
+  <!-- CASOS REAIS (aparece depois que fechar os passos) -->
   <div class="card casos" id="casos" style="display:none">
     <h3>Casos reais, só pra inspirar</h3>
-    <p style="font-size:14px;color:#5a6b7c;margin:0 0 10px">Relatos de quem já está usando o Duet com os próprios clientes, publicados em dezembro.</p>
+    <p class="sub">Relatos de quem já está usando o Duet com os próprios clientes.</p>
     <div class="caso"><div class="q">“</div><p><b>Corretora de imóveis.</b> O Duet avisou que a visita estava marcada no dia errado da semana, cruzando o e-mail do cliente com a agenda dela.</p></div>
     <div class="caso"><div class="q">“</div><p><b>Estrategista de marca.</b> Ganhou aviso de uma call colada ao horário do voo, antes de confirmar a reunião.</p></div>
     <div class="caso"><div class="q">“</div><p><b>Ulysse Rajim.</b> Na primeira revisão semanal dele com o Duet, 17 tarefas foram fechadas ou arquivadas de uma vez.</p></div>
-    <div class="caso"><div class="q">“</div><p><b>Aakash Gupta.</b> Pediu pro Duet olhar sem mexer, e ele achou uma página de webinar quebrada antes dos clientes dele e marcou 6 posts ruins na fila de agendamento.</p></div>
+    <div class="caso"><div class="q">“</div><p><b>Aakash Gupta.</b> Pediu pro Duet olhar sem mexer, e ele achou uma página de webinar quebrada antes dos clientes e marcou 6 posts ruins na fila de agendamento.</p></div>
+  </div>
+
+  <!-- LINKS OFICIAIS -->
+  <div class="card links">
+    <h3>Pra ler da fonte oficial</h3>
+    <ul>
+      <li><a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">claude.com/product/claude-duet</a>, a página oficial do produto.</li>
+      <li><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">Começar com o Claude Duet</a>, o guia oficial de primeiros passos.</li>
+      <li><a href="https://academy.claude.com/tutorials/use-claude-duet" target="_blank" rel="noopener">Academia Claude: usar o Duet</a>, o tutorial curto da própria Anthropic.</li>
+    </ul>
+    <div class="nota">O Duet é novíssimo. Alguma coisa aqui pode estar diferente daqui a um mês. Este guia foi escrito em 14 de dezembro de 2026 e vai sendo atualizado por aqui.</div>
   </div>
 
   <!-- TELA FINAL -->
   <div class="final" id="final">
     <h2>Pronto, é isso</h2>
-    <p>Você já sabe o essencial do Duet, conectou seus apps, testou pelo menos um prompt e tem ideia dos jeitos mais criativos que estão surgindo. A gente se encontra na aula 1 pra aprofundar.</p>
+    <p>Você já sabe o essencial do Duet, conectou seus apps e testou pelo menos um prompt. A gente se vê dia 12/01/2027, na aula 1.</p>
     <div class="next">PRÓXIMA PARADA · 12/01/27</div>
   </div>
 
-  <!-- RESET -->
   <div class="reset"><button onclick="resetar()">zerar progresso neste navegador</button></div>
 
-  <!-- RODAPÉ -->
   <div class="card foot">
     <div class="footbars"><span></span><span></span><span></span></div>
     <div class="assinatura">@moniquetecnologia <span class="reti">•••</span></div>
@@ -558,8 +571,8 @@ Divide em três partes:
 </div>
 
 <script>
-  const CHAVE = 'bonus-duet-agentes-v4';
-  const TOTAL = 8;
+  const CHAVE = 'bonus-duet-agentes-v5';
+  const TOTAL = 7;
 
   function estado(){
     try{ return JSON.parse(localStorage.getItem(CHAVE)) || {}; }catch(e){ return {}; }
