@@ -175,15 +175,16 @@
   .casos .caso p{margin:0;font-size:14px;color:#3a4a5c}
   .casos .caso b{color:var(--tinta)}
 
-  .cta{padding:28px 26px;margin-top:18px;background:linear-gradient(180deg,#fff,var(--cinza));
-       border:1.5px solid var(--borda);border-left:6px solid var(--laranja);border-radius:20px}
+  .cta{padding:28px 26px;margin-top:18px;background:#fff;
+       border:1.5px solid var(--borda);border-radius:20px}
   .cta h2{font-size:22px;margin:0 0 8px}
-  .cta p{font-size:15px;color:#3a4a5c;margin:0 0 14px}
-  .cta .btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;
-            font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:16px;
-            padding:13px 22px;border-radius:12px;text-decoration:none;transition:.15s}
-  .cta .btn:hover{filter:brightness(.95);text-decoration:none}
-  .cta .btn svg{width:20px;height:20px;fill:#fff}
+  .cta p{font-size:15px;color:#3a4a5c;margin:0 0 16px}
+  .cta .btn{display:inline-flex;align-items:center;gap:10px;background:var(--laranja);color:#fff;
+            font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;
+            padding:12px 22px;border-radius:999px;text-decoration:none;transition:.15s;
+            letter-spacing:.3px}
+  .cta .btn:hover{filter:brightness(.95);text-decoration:none;transform:translateY(-1px)}
+  .cta .btn .arrow{font-family:'Doto',monospace;font-weight:700;font-size:15px}
 
   .links{padding:22px 24px;margin-top:14px}
   .links h3{font-size:16px;margin:0 0 10px;color:var(--azul);letter-spacing:1px;text-transform:uppercase;font-family:'Chakra Petch',sans-serif}
@@ -526,10 +527,7 @@ Divide em três partes:
   <div class="card cta">
     <h2>Pra ir além</h2>
     <p>Me chama no WhatsApp e a gente vê juntos o que faz sentido pro seu caso: adaptar um dos jeitos acima, construir uma rotina do zero, destravar uma situação específica.</p>
-    <a class="btn" id="btn-wa" href="https://wa.me/5511955062979?text=finalizei%20o%20claude%20duet%2C%20quero%20evoluir" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M20.5 3.5A10 10 0 0 0 3.6 17.3L2 22l4.8-1.6a10 10 0 0 0 13.7-16.9ZM12 20.3a8.3 8.3 0 0 1-4.2-1.1l-.3-.2-2.9 1 1-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3Zm4.6-6.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.9 6.9 0 0 1-3.4-3 .4.4 0 0 1 .1-.5l.6-.8c.1-.2.1-.4 0-.6l-.8-1.8c-.2-.4-.5-.4-.8-.4h-.5c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9 0 1.7 1.2 3.4 1.4 3.6.2.2 2.4 3.6 5.8 5 3.4 1.4 3.4.9 4 .9.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.5-.3Z"/></svg>
-      Me chama no WhatsApp
-    </a>
+    <a class="btn" id="btn-wa" href="https://wa.me/5511955062979?text=finalizei%20o%20claude%20duet%2C%20quero%20evoluir" target="_blank" rel="noopener">Me chama no WhatsApp <span class="arrow">&rsaquo;</span></a>
   </div>
 
   <!-- CASOS REAIS (aparece depois que fechar os passos) -->
@@ -550,7 +548,7 @@ Divide em três partes:
       <li><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">Começar com o Claude Duet</a>, o guia oficial de primeiros passos.</li>
       <li><a href="https://academy.claude.com/tutorials/use-claude-duet" target="_blank" rel="noopener">Academia Claude: usar o Duet</a>, o tutorial curto da própria Anthropic.</li>
     </ul>
-    <div class="nota">O Duet é novíssimo. Alguma coisa aqui pode estar diferente daqui a um mês. Este guia foi escrito em 14 de dezembro de 2026 e vai sendo atualizado por aqui.</div>
+    <div class="nota">O Duet é novíssimo. Alguma coisa aqui pode estar diferente daqui a um mês. Este guia foi escrito em 14 de dezembro de 2026.</div>
   </div>
 
   <!-- TELA FINAL -->
